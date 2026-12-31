@@ -1,6 +1,7 @@
 {
   "domain": "prtg",
   "name": "PRTG Monitor",
+  "categories": ["computers_network.monitoring"],
   "codeowners": [
     "@Brutuss"
   ],
