@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar PRTG",
+        "description": "Con http la clave API se envía sin cifrar. Usa preferiblemente https y una clave de solo lectura.",
+        "data": {
+          "url": "URL de PRTG (http:// o https://)",
+          "api_key": "Clave API",
+          "verify_ssl": "Verificar certificado SSL (solo https)",
+          "individual": "Crear entidades por sensor",
+          "tag": "Solo sensores con esta etiqueta",
+          "group_by": "Un cliente es un (probe o group)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nueva clave API",
+        "data": {
+          "api_key": "Clave API"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se puede conectar con PRTG",
+      "invalid_auth": "Clave API rechazada"
+    },
+    "abort": {
+      "already_configured": "Ya configurado",
+      "reauth_successful": "Clave API actualizada"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "prtg_status": {
+        "state": {
+          "up": "OK",
+          "warning": "Advertencia",
+          "unusual": "Inusual",
+          "down": "Caído",
+          "down_partial": "Parcialmente caído",
+          "down_ack": "Caído (reconocido)",
+          "paused": "En pausa",
+          "unknown": "Desconocido"
+        }
+      },
+      "count_down": {
+        "name": "Caído"
+      },
+      "count_down_ack": {
+        "name": "Caído (reconocido)"
+      },
+      "count_warning": {
+        "name": "Advertencia"
+      },
+      "count_up": {
+        "name": "OK"
+      },
+      "count_paused": {
+        "name": "En pausa"
+      },
+      "count_unusual": {
+        "name": "Inusual"
+      },
+      "count_unknown": {
+        "name": "Desconocido"
+      },
+      "count_total": {
+        "name": "Total"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de PRTG",
+        "data": {
+          "individual": "Crear entidades por sensor",
+          "tag": "Solo con esta etiqueta",
+          "group_by": "Un cliente es un (probe o group)"
+        }
+      }
+    }
+  },
+  "device": {
+    "overview": {
+      "name": "PRTG Total"
+    }
+  }
+}

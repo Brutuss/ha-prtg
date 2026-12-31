@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PRTG verbinden",
+        "data": {
+          "url": "URL van PRTG (http:// of https://)",
+          "api_key": "API key",
+          "verify_ssl": "SSL-certificaat controleren (alleen bij https)",
+          "individual": "Ook losse sensoren aanmaken",
+          "tag": "Alleen losse sensoren met deze tag (leeg = alle)",
+          "group_by": "Klant is een (probe of group)"
+        },
+        "description": "Let op: via http gaat de API key onversleuteld over het netwerk. Gebruik bij voorkeur https en een key met alleen leesrechten."
+      },
+      "reauth_confirm": {
+        "title": "Nieuwe API key",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan PRTG niet bereiken",
+      "invalid_auth": "API key geweigerd"
+    },
+    "abort": {
+      "already_configured": "Al ingesteld",
+      "reauth_successful": "API key bijgewerkt"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "prtg_status": {
+        "state": {
+          "up": "OK",
+          "warning": "Waarschuwing",
+          "unusual": "Ongebruikelijk",
+          "down": "Fout",
+          "down_partial": "Deels fout",
+          "down_ack": "Fout (bevestigd)",
+          "paused": "Gepauzeerd",
+          "unknown": "Onbekend"
+        }
+      },
+      "count_down": {
+        "name": "Fout"
+      },
+      "count_down_ack": {
+        "name": "Fout (bevestigd)"
+      },
+      "count_warning": {
+        "name": "Waarschuwing"
+      },
+      "count_up": {
+        "name": "OK"
+      },
+      "count_paused": {
+        "name": "Gepauzeerd"
+      },
+      "count_unusual": {
+        "name": "Ongebruikelijk"
+      },
+      "count_unknown": {
+        "name": "Onbekend"
+      },
+      "count_total": {
+        "name": "Totaal"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PRTG-opties",
+        "data": {
+          "individual": "Losse sensoren aanmaken",
+          "tag": "Alleen met deze tag",
+          "group_by": "Klant is een (probe of group)"
+        }
+      }
+    }
+  },
+  "device": {
+    "overview": {
+      "name": "PRTG Totaal"
+    }
+  }
+}

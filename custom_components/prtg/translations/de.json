@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PRTG verbinden",
+        "description": "Über http wird der API-Schlüssel unverschlüsselt gesendet. Nutze möglichst https und einen Schlüssel mit reinen Leserechten.",
+        "data": {
+          "url": "PRTG-URL (http:// oder https://)",
+          "api_key": "API-Schlüssel",
+          "verify_ssl": "SSL-Zertifikat prüfen (nur https)",
+          "individual": "Entitäten pro Sensor anlegen",
+          "tag": "Nur Sensoren mit diesem Tag",
+          "group_by": "Ein Kunde ist eine (Probe oder Gruppe)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer API-Schlüssel",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PRTG nicht erreichbar",
+      "invalid_auth": "API-Schlüssel abgelehnt"
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet",
+      "reauth_successful": "API-Schlüssel aktualisiert"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "prtg_status": {
+        "state": {
+          "up": "OK",
+          "warning": "Warnung",
+          "unusual": "Ungewöhnlich",
+          "down": "Fehler",
+          "down_partial": "Teilweise Fehler",
+          "down_ack": "Fehler (quittiert)",
+          "paused": "Pausiert",
+          "unknown": "Unbekannt"
+        }
+      },
+      "count_down": {
+        "name": "Fehler"
+      },
+      "count_down_ack": {
+        "name": "Fehler (quittiert)"
+      },
+      "count_warning": {
+        "name": "Warnung"
+      },
+      "count_up": {
+        "name": "OK"
+      },
+      "count_paused": {
+        "name": "Pausiert"
+      },
+      "count_unusual": {
+        "name": "Ungewöhnlich"
+      },
+      "count_unknown": {
+        "name": "Unbekannt"
+      },
+      "count_total": {
+        "name": "Gesamt"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PRTG-Optionen",
+        "data": {
+          "individual": "Entitäten pro Sensor anlegen",
+          "tag": "Nur mit diesem Tag",
+          "group_by": "Ein Kunde ist eine (Probe oder Gruppe)"
+        }
+      }
+    }
+  },
+  "device": {
+    "overview": {
+      "name": "PRTG Gesamt"
+    }
+  }
+}

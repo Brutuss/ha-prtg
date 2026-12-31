@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect PRTG",
+        "description": "Over http the API key is sent unencrypted. Prefer https and a read-only key.",
+        "data": {
+          "url": "PRTG URL (http:// or https://)",
+          "api_key": "API key",
+          "verify_ssl": "Verify SSL certificate (https only)",
+          "individual": "Create entities per sensor",
+          "tag": "Only sensors with this tag",
+          "group_by": "A customer is a (probe or group)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach PRTG",
+      "invalid_auth": "API key rejected"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reauth_successful": "API key updated"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "prtg_status": {
+        "state": {
+          "up": "OK",
+          "warning": "Warning",
+          "unusual": "Unusual",
+          "down": "Down",
+          "down_partial": "Partially down",
+          "down_ack": "Down (acknowledged)",
+          "paused": "Paused",
+          "unknown": "Unknown"
+        }
+      },
+      "count_down": {
+        "name": "Down"
+      },
+      "count_down_ack": {
+        "name": "Down (acknowledged)"
+      },
+      "count_warning": {
+        "name": "Warning"
+      },
+      "count_up": {
+        "name": "OK"
+      },
+      "count_paused": {
+        "name": "Paused"
+      },
+      "count_unusual": {
+        "name": "Unusual"
+      },
+      "count_unknown": {
+        "name": "Unknown"
+      },
+      "count_total": {
+        "name": "Total"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PRTG options",
+        "data": {
+          "individual": "Create entities per sensor",
+          "tag": "Only with this tag",
+          "group_by": "A customer is a (probe or group)"
+        }
+      }
+    }
+  },
+  "device": {
+    "overview": {
+      "name": "PRTG Total"
+    }
+  }
+}

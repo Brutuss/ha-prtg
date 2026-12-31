@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connexion à PRTG",
+        "description": "En http, la clé API est envoyée en clair. Préférez https et une clé en lecture seule.",
+        "data": {
+          "url": "URL PRTG (http:// ou https://)",
+          "api_key": "Clé API",
+          "verify_ssl": "Vérifier le certificat SSL (https uniquement)",
+          "individual": "Créer des entités par capteur",
+          "tag": "Uniquement les capteurs avec ce tag",
+          "group_by": "Un client correspond à (probe ou group)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouvelle clé API",
+        "data": {
+          "api_key": "Clé API"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre PRTG",
+      "invalid_auth": "Clé API refusée"
+    },
+    "abort": {
+      "already_configured": "Déjà configuré",
+      "reauth_successful": "Clé API mise à jour"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "prtg_status": {
+        "state": {
+          "up": "OK",
+          "warning": "Avertissement",
+          "unusual": "Inhabituel",
+          "down": "En échec",
+          "down_partial": "Partiellement en échec",
+          "down_ack": "En échec (acquitté)",
+          "paused": "En pause",
+          "unknown": "Inconnu"
+        }
+      },
+      "count_down": {
+        "name": "En échec"
+      },
+      "count_down_ack": {
+        "name": "En échec (acquitté)"
+      },
+      "count_warning": {
+        "name": "Avertissement"
+      },
+      "count_up": {
+        "name": "OK"
+      },
+      "count_paused": {
+        "name": "En pause"
+      },
+      "count_unusual": {
+        "name": "Inhabituel"
+      },
+      "count_unknown": {
+        "name": "Inconnu"
+      },
+      "count_total": {
+        "name": "Total"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options PRTG",
+        "data": {
+          "individual": "Créer des entités par capteur",
+          "tag": "Uniquement avec ce tag",
+          "group_by": "Un client correspond à (probe ou group)"
+        }
+      }
+    }
+  },
+  "device": {
+    "overview": {
+      "name": "PRTG Total"
+    }
+  }
+}

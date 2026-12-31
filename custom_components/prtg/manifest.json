@@ -1,0 +1,17 @@
+{
+  "domain": "prtg",
+  "name": "PRTG Monitor",
+  "codeowners": [
+    "@Brutuss"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/Brutuss/ha-prtg",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Brutuss/ha-prtg/issues",
+  "version": "1.0.0"
+}
