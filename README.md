@@ -27,14 +27,26 @@ No username or password is needed in Home Assistant. Use a separate key for this
 
 ## 2. Install the integration
 
-These steps are for Home Assistant 2026.11 or newer. On older versions, add the repository in HACS under *Custom repositories* (type: Integration).
+Choose one of the two options. The Marketplace is recommended, because it tells you when an update is available.
 
-1. In Home Assistant go to *Settings > Marketplace* and accept the warning if asked.
-2. Select **Add from link**, enter `https://github.com/Brutuss/ha-prtg` and select **Add**. Home Assistant asks you to connect a GitHub account for this.
-3. Open **PRTG Monitor** in the list and select **Install**.
+### Option A: Marketplace (recommended)
+
+For Home Assistant 2026.11 or newer.
+
+1. In Home Assistant go to *Settings > Marketplace* and accept the warning if asked. If asked, connect your GitHub account.
+2. Search for **PRTG Monitor** and open it.
+3. Select **Install**.
 4. Restart Home Assistant.
 
-Manual alternative: copy `custom_components/prtg` to the `custom_components` folder of your configuration and restart.
+On Home Assistant versions before 2026.11, search for **PRTG Monitor** in HACS instead.
+
+### Option B: Manual
+
+1. Download the source code (zip) of the [latest release](https://github.com/Brutuss/ha-prtg/releases/latest) and unpack it.
+2. Copy the folder `custom_components/prtg` to `config/custom_components/prtg`. Create `custom_components` if it does not exist.
+3. Restart Home Assistant.
+
+To update, replace the folder with the one from the new release and restart.
 
 ## 3. Connect to PRTG
 
