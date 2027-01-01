@@ -16,7 +16,7 @@ CARD = "/prtg_static/prtg-card.js"
 async def async_setup(hass, config):
     path = Path(__file__).parent / "frontend" / "prtg-card.js"
     await hass.http.async_register_static_paths([StaticPathConfig(CARD, str(path), False)])
-    add_extra_js_url(hass, f"{CARD}?v=1.0.0")
+    add_extra_js_url(hass, f"{CARD}?v=1.0.1")
     return True
 
 
