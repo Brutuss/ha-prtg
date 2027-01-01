@@ -2,13 +2,20 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import PrtgAuthError, PrtgError, fetch_sensors
 from .const import DOMAIN
 
+API_KEY_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+
 SCHEMA = vol.Schema({
     vol.Required("url"): str,
-    vol.Required("api_key"): str,
+    vol.Required("api_key"): API_KEY_SELECTOR,
     vol.Required("verify_ssl", default=True): bool,
     vol.Required("individual", default=False): bool,
     vol.Optional("tag", default=""): str,
@@ -58,7 +65,7 @@ class PrtgConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return self.async_update_reload_and_abort(entry, data=data)
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required("api_key"): str}), errors=errors)
+            data_schema=vol.Schema({vol.Required("api_key"): API_KEY_SELECTOR}), errors=errors)
 
     async def _test(self, data):
         session = async_get_clientsession(self.hass, data["verify_ssl"])
